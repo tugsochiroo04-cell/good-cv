@@ -206,10 +206,20 @@ textarea.field { min-height: 180px; resize: vertical; line-height: 1.5; }
   background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
   padding: 14px 16px; margin: 20px 0 0;
 }
-.idea-lbl { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; color: var(--accent); }
+.idea-lbl { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; color: var(--accent); transition: opacity 0.32s ease; }
 .idea-text { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; min-height: 2.8em; transition: opacity 0.32s ease; }
-.idea-text.fade { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .idea-text { transition: none; } }
+.idea-lbl.fade, .idea-text.fade { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .idea-lbl, .idea-text { transition: none; } }
+.ideas-nav { margin-top: 10px; }
+
+/* ---------- all ideas screen ---------- */
+.ideas-intro { color: var(--muted); margin: 0 0 12px; font-size: 16px; }
+.ideas-cat {
+  font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--accent-dark); margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid var(--line);
+}
+.ideas-list { margin: 0; padding-left: 22px; display: grid; gap: 7px; font-size: 17px; overflow-wrap: anywhere; }
+.ideas-list li { margin: 0; }
 
 /* ---------- print: only the sheet goes on paper / PDF ---------- */
 @media print {
