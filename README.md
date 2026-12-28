@@ -14,6 +14,17 @@ application letter in about one minute.
   with all 65 tips, in the current language, with a Back button.
 - Tips are in `tips.js` inside `GOOD_CV_TIPS.mn.tips` and `GOOD_CV_TIPS.en.tips` (same
   order in both languages; change `c` to move a tip to another group).
+- Answers are saved in the phone's own browser. If a visitor closes the page, they can
+  tap **Continue where I stopped** on the home screen. **Make another** clears the saved
+  answers.
+- On a CV result the visitor can pick one of three free styles (Classic, Modern, Simple).
+  The chosen style is kept on the PDF.
+- A **CV check** on the CV result shows simple checks (phone, job, school or work, skills,
+  not too long) with a green tick or a short tip. No AI needed.
+- The home screen has **Example CVs** (4 ready samples that can be used as a start),
+  **Interview practice** (10 questions with sample answers, Next and Back) and
+  **Useful phrases** (short call and message lines in both languages, with Copy).
+- The pay screen has a small help line under the steps.
 
 ## Files
 
@@ -21,9 +32,14 @@ application letter in about one minute.
 | --- | --- |
 | `index.html` | The whole site (one page flow). |
 | `styles.css` | All styles, including the print / PDF layout. |
-| `app-1.js` to `app-4.js` | Parts of the app code: words, questions, steps, preview. Loaded in order. |
+| `app-1.js` to `app-5.js` | Parts of the app code: words, questions, steps, preview, helper screens. Loaded in order. |
 | `app.js` | Last part of the app code: pay screen, print, start. |
 | `tips.js` | All 65 tips in Mongolian and English. Edit here to change a tip. |
+| `extra.js` | Extra on-screen words for the newer screens. |
+| `examples.js` | The 4 example CVs (answers only; the site builds the sample CV). |
+| `interview.js` | 10 interview questions and sample answers. |
+| `phrases.js` | Useful phrases (Mongolian and English). |
+| `more.css` | Styles for the newer screens and the three CV styles. |
 | `config.js` | **Your settings:** price, bank details, paid codes. |
 | `functions/api/generate.js` | The AI writer (Cloudflare Pages Function). Holds the model order. The key stays in host settings, never in this file. |
 | `admin.html` | Short owner page: how to confirm a payment and make the line to paste. |
