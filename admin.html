@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>Good CV — owner page</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317694f'/%3E%3Cpath d='M17 33l10 10 20-24' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .doc h1 { font-size: clamp(24px, 6vw, 32px); margin: 14px 0 6px; letter-spacing: -0.01em; }
+    .doc h2 { font-size: 21px; margin: 26px 0 6px; }
+    .doc p, .doc li { font-size: 17px; }
+    .doc ol, .doc ul { padding-left: 22px; }
+    .doc li { margin: 6px 0; }
+    .box { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 12px 0; }
+    .mn { color: var(--muted); font-size: 15.5px; margin-top: 4px; }
+    code { background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; font-size: 15px; }
+    .toolrow { display: flex; gap: 10px; flex-wrap: wrap; }
+    .toolrow .field { flex: 1 1 220px; text-transform: uppercase; }
+    .toolrow .btn { flex: 0 0 auto; }
+    .out { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px; background: var(--paper); border: 2px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; overflow-wrap: anywhere; min-height: 1.4em; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Good CV">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-name">Good CV</span>
+    </a>
+    <a class="btn ghost small" href="./" style="text-decoration:none;display:inline-flex;align-items:center;">← Site</a>
+  </header>
+
+  <main class="app doc">
+    <h1>Owner page <span style="font-weight:400;color:var(--muted)">/ Эзний хуудас</span></h1>
+    <p>Short guide: how to confirm a payment by hand. No login, no password.</p>
+    <p class="mn">Товч заавар: мөнгө орсныг гараар хэрхэн баталгаажуулах вэ. Нэвтрэх нэр, нууц үг шаардлагагүй.</p>
+
+    <h2>1. Confirming a payment / Төлбөр баталгаажуулах</h2>
+    <div class="box">
+      <ol>
+        <li><b>Open your bank app or statement.</b> Look for a transfer of the price shown on the site (for example 5,000₮).</li>
+        <li><b>Read the transfer note.</b> The visitor wrote a code like <code>GC-1234</code>. It is also on their screen.</li>
+        <li><b>Open <code>config.js</code></b> on GitHub (pencil icon → Edit) or in your folder.</li>
+        <li><b>Add the code to the <code>paidCodes</code> list</b> with quotes and a comma, like <code>"GC-1234",</code>. Save / Commit changes.</li>
+        <li><b>Tell the visitor</b> the code is open. They enter it (or the transfer reference) and the PDF download unlocks. Wait 1–2 minutes for the site to update.</li>
+      </ol>
+      <p class="mn">1. Банкны апп эсвэл хуулиа нээ. 2. Гүйлгээний тайлбар дахь <code>GC-1234</code> кодыг хар. 3. <code>config.js</code> файлыг нээ. 4. Кодыг <code>paidCodes</code> жагсаалтад <code>"GC-1234",</code> гэж нэмээд хадгал. 5. Хэрэглэгчид хэлээрэй. Тэр кодоо оруулахад PDF татах нь нээгдэнэ.</p>
+    </div>
+
+    <h2>2. Make the line to paste / Хуулах мөр гаргах</h2>
+    <div class="box">
+      <p>Type the code from the bank transfer. Copy the line into <code>paidCodes</code> in <code>config.js</code>.</p>
+      <p class="mn">Банкны гүйлгээнээс кодоо бич. Гарсан мөрийг <code>config.js</code> доторх <code>paidCodes</code> руу хуул.</p>
+      <form id="tool" class="toolrow">
+        <label for="codeIn" class="tiny" style="position:absolute;left:-9999px;">Code</label>
+        <input id="codeIn" class="field" autocomplete="off" spellcheck="false" placeholder="GC-1234 or transfer reference">
+        <button type="submit" class="btn primary">Make line</button>
+      </form>
+      <p class="out" id="out" aria-live="polite"></p>
+      <div class="nav" id="copyRow" hidden><button type="button" class="btn ghost" id="copyBtn">Copy line</button></div>
+    </div>
+
+    <h2>3. Change price or bank details / Үнэ, банкны мэдээлэл солих</h2>
+    <div class="box">
+      <p>Everything is in one file: <code>config.js</code>.</p>
+      <ul>
+        <li><code>priceMnt</code> — the price in tögrög.</li>
+        <li><code>bankName</code>, <code>accountNumber</code>, <code>accountHolder</code> — your real bank details.</li>
+        <li><code>paidCodes</code> — the list of confirmed codes.</li>
+      </ul>
+      <p class="mn">Бүх тохиргоо нэг файлд: <code>config.js</code>. Үнэ, банкны мэдээлэл, төлсөн кодуудыг энд солино. Хадгалаад дахин нийтэлнэ.</p>
+    </div>
+
+    <h2>4. What this lock is / Энэ түгжээний тухай</h2>
+    <div class="box">
+      <p>This is a simple honest lock, not real security. <code>config.js</code> is public, so anyone who reads the code can see the paid list. That is fine for a small start: most people will pay. A fully safe lock would need a server with a private list and an adult account holder.</p>
+      <p class="mn">Энэ бол энгийн, шударга түгжээ. Жинхэнэ хамгаалалт биш. <code>config.js</code> нээлттэй тул кодыг уншсан хүн жагсаалтыг харж болно. Жижиг эхлэлд энэ хангалттай. Бүрэн аюулгүй түгжээнд сервер, насанд хүрсэн хүний данс хэрэгтэй.</p>
+    </div>
+
+    <h2>5. A real online checkout / Жинхэнэ онлайн төлбөр</h2>
+    <div class="box">
+      <p>To take money online with a button (card, QPay, SocialPay, bank app), you need:</p>
+      <ul>
+        <li>a merchant account from a bank or payment company,</li>
+        <li>an account holder who is 18 or older, or a registered business,</li>
+        <li>a server that checks each payment with the payment company before unlocking,</li>
+        <li>time to sign up and test it.</li>
+      </ul>
+      <p>Version 1 uses manual bank transfer instead. It costs nothing and needs no adult or business account.</p>
+      <p class="mn">Онлайн төлбөрийн товч (карт, QPay, SocialPay) хийхийн тулд банк эсвэл төлбөрийн компаниас мерчант данс, 18+ насанд хүрсэн дансны эзэн эсвэл бүртгэлтэй бизнес, төлбөрийг шалгадаг сервер хэрэгтэй. 1-р хувилбарт гараар шилжүүлэг ашиглана. Мөнгөгүй, насанд хүрсэн хүн шаардахгүй.</p>
+    </div>
+
+    <p class="tiny">Good CV · <a href="./">Back to the site</a></p>
+  </main>
+
+  <footer class="foot"><p>No login. No tracking. Edit <code>config.js</code> to change anything.</p></footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("tool");
+      var input = document.getElementById("codeIn");
+      var out = document.getElementById("out");
+      var row = document.getElementById("copyRow");
+      var copyBtn = document.getElementById("copyBtn");
+      var line = "";
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var code = input.value.trim().toUpperCase().replace(/\s+/g, " ");
+        if (!code) { out.textContent = "Type a code first."; row.hidden = true; return; }
+        line = '"' + code.replace(/"/g, "") + '",';
+        out.textContent = line;
+        row.hidden = false;
+        input.focus();
+        input.select();
+      });
+      copyBtn.addEventListener("click", function () {
+        function ok() { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy line"; }, 1400); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(line).then(ok, fallback);
+        } else fallback();
+        function fallback() {
+          var ta = document.createElement("textarea"); ta.value = line; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
