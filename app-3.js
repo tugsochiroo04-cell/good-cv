@@ -42,12 +42,25 @@
 
     function goNext(skip) {
       var v = skip ? "" : fieldEl.value.replace(/^\s+|\s+$/g, "");
-      if (!skip && st.req && !v) {
-        document.getElementById("err").textContent = t("requiredMsg");
-        fieldEl.focus();
-        return;
+      if (!skip) {
+        if (st.req && !v) {
+          document.getElementById("err").textContent = t("requiredMsg");
+          fieldEl.focus();
+          return;
+        }
+        if (st.key === "phone" && v.replace(/\D/g, "").length < 8) {
+          document.getElementById("err").textContent = t("errPhone");
+          fieldEl.focus();
+          return;
+        }
+        if (st.key === "email" && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+          document.getElementById("err").textContent = t("errEmail");
+          fieldEl.focus();
+          return;
+        }
       }
       S.data[st.key] = v;
+      saveDraft();
       if (S.step < STEPS.length - 1) { S.step++; render(); }
       else startGenerate();
     }
@@ -55,6 +68,7 @@
     document.getElementById("stepForm").addEventListener("submit", function (e) { e.preventDefault(); goNext(false); });
     document.getElementById("backBtn").addEventListener("click", function () {
       if (S.step > 0) { S.step--; } else { S.screen = "home"; S.kind = null; }
+      saveDraft();
       render();
     });
     var skipBtn = document.getElementById("skipBtn");
