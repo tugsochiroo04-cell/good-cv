@@ -1,0 +1,217 @@
+/* Good CV — plain CSS. Big text, big buttons, light on cheap phones. */
+:root {
+  --paper: #f7f2e8;
+  --card: #fffdf8;
+  --ink: #1f1c17;
+  --muted: #5f584d;
+  --line: #e2d9c6;
+  --accent: #17694f;
+  --accent-dark: #0f513c;
+  --accent-soft: #e2f0ea;
+  --danger: #a12a1f;
+  --warn-ink: #7a4a0c;
+  --warn-bg: #fff1dc;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+
+/* ---------- top bar ---------- */
+.top {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 18px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--accent); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 20px;
+}
+.brand-name { font-weight: 800; font-size: 21px; letter-spacing: -0.01em; }
+.lang { display: inline-flex; background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang button {
+  border: 0; background: transparent; border-radius: 999px;
+  min-width: 52px; min-height: 40px; padding: 4px 12px;
+  font-weight: 700; cursor: pointer; color: var(--muted);
+}
+.lang button.on { background: var(--accent); color: #fff; }
+
+/* ---------- layout ---------- */
+.app { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 10px 18px 34px; }
+.screen { animation: pop 0.18s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+
+.foot {
+  border-top: 2px solid var(--line);
+  text-align: center;
+  padding: 16px 18px 22px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.foot p { margin: 4px 0; }
+.tiny { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- home ---------- */
+.kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12.5px; font-weight: 800; color: var(--accent); margin: 14px 0 6px; }
+.hero { font-size: clamp(28px, 7.4vw, 42px); line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 12px; }
+.home-note { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+.choices { display: grid; gap: 14px; }
+.choice {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; text-align: left; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px; min-height: 88px;
+  transition: border-color 0.12s, transform 0.12s;
+}
+.choice:hover { border-color: var(--accent); }
+.choice:active { transform: scale(0.99); }
+.choice-ico { font-size: 34px; line-height: 1; flex: none; }
+.choice-txt b { display: block; font-size: 23px; line-height: 1.2; }
+.choice-txt small { display: block; color: var(--muted); font-size: 15.5px; margin-top: 3px; }
+.choice-go { margin-left: auto; font-size: 26px; color: var(--accent); flex: none; }
+.points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 15.5px; }
+.points li { display: flex; gap: 9px; align-items: flex-start; }
+.points li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+/* ---------- steps ---------- */
+.progress { display: flex; gap: 4px; margin: 12px 0 8px; }
+.progress i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); }
+.progress i.on { background: var(--accent); }
+.stepcount { margin: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+.q { display: block; font-size: clamp(24px, 6.4vw, 30px); font-weight: 800; line-height: 1.22; letter-spacing: -0.01em; margin: 14px 0 6px; }
+.hint { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+.field {
+  display: block; width: 100%;
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; font-size: 20px; min-height: 60px;
+  color: var(--ink);
+}
+textarea.field { min-height: 180px; resize: vertical; line-height: 1.5; }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.field::placeholder { color: #a39a8a; }
+.err { color: var(--danger); font-size: 16px; font-weight: 700; min-height: 1.4em; margin: 8px 0 0; }
+.nav { display: flex; gap: 10px; margin-top: 4px; }
+.btn {
+  border: 2px solid transparent; border-radius: 14px; cursor: pointer;
+  font-weight: 800; min-height: 58px; padding: 12px 18px; flex: 1;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.primary:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--muted); }
+.btn.small { flex: none; min-height: 48px; padding: 8px 14px; font-size: 16px; }
+.btn.big { width: 100%; min-height: 64px; font-size: 20px; }
+.linkbtn {
+  display: block; margin: 10px auto 0; background: none; border: none;
+  color: var(--muted); text-decoration: underline; font-size: 16px; padding: 10px 14px; cursor: pointer;
+}
+
+/* ---------- loading ---------- */
+.loading { text-align: center; padding: 60px 10px 40px; }
+.spinner {
+  width: 52px; height: 52px; margin: 0 auto 20px; border-radius: 50%;
+  border: 6px solid var(--line); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.loading h1 { font-size: 24px; margin: 0 0 6px; }
+.loading p { color: var(--muted); margin: 0; }
+
+/* ---------- result ---------- */
+.ready { font-size: clamp(22px, 5.6vw, 28px); margin: 10px 0 12px; letter-spacing: -0.01em; }
+.notice {
+  background: var(--warn-bg); color: var(--warn-ink);
+  border-radius: 14px; padding: 12px 14px; font-size: 15.5px; margin: 0 0 14px;
+}
+.ok { background: var(--accent-soft); color: var(--accent-dark); border-radius: 14px; padding: 12px 14px; font-weight: 700; margin: 12px 0 6px; }
+.sheet-wrap { margin: 14px 0; }
+.actions { display: grid; gap: 10px; margin-top: 14px; }
+
+/* ---------- the CV / letter sheet ---------- */
+.sheet {
+  background: #fff; color: #14130f;
+  border-radius: 10px; padding: 28px 24px;
+  box-shadow: 0 2px 0 var(--line);
+  font-family: Roboto, "Noto Sans", Arial, Helvetica, sans-serif;
+  font-size: 15.5px; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.sheet h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
+.sheet .sheet-job { color: var(--accent-dark); font-weight: 700; font-size: 17px; margin: 4px 0 0; }
+.sheet .sheet-contact { color: #4a463d; font-size: 13.5px; margin: 8px 0 0; }
+.sheet .sheet-summary { margin: 16px 0 0; }
+.sheet section { margin-top: 18px; }
+.sheet h2 {
+  font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--accent-dark); margin: 0 0 7px; padding-bottom: 4px; border-bottom: 1.5px solid #e4e0d5;
+}
+.sheet ul { margin: 0; padding-left: 18px; }
+.sheet li { margin: 4px 0; }
+.sheet p { margin: 0 0 10px; }
+.sheet .letter-top strong { font-size: 20px; display: block; }
+.sheet .letter-top div { color: #4a463d; font-size: 13.5px; }
+.sheet .letter-date { color: #4a463d; font-size: 13.5px; margin-top: 18px; }
+.sheet .letter-subject { font-weight: 700; margin-top: 10px; }
+.sheet .letter-greet { margin-top: 14px; }
+.sheet .letter-sign { margin-top: 18px; white-space: pre-line; }
+
+/* ---------- pay ---------- */
+.pay-intro { color: var(--muted); margin: 0 0 14px; font-size: 16.5px; }
+.refcard {
+  background: var(--accent-soft); border-radius: var(--radius);
+  text-align: center; padding: 16px 12px; margin-bottom: 14px;
+}
+.refcard .lbl { margin: 0; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 800; color: var(--accent-dark); }
+.ref { margin: 4px 0 0; font-size: clamp(34px, 10vw, 44px); font-weight: 800; letter-spacing: 0.06em; color: var(--accent-dark); }
+.bank { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); margin: 0 0 16px; padding: 4px 16px; }
+.bank > div { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1.5px solid var(--line); }
+.bank > div:last-child { border-bottom: 0; }
+.bank dt { color: var(--muted); font-size: 14.5px; margin: 0; }
+.bank dd { margin: 0; font-weight: 700; text-align: right; font-size: 16.5px; overflow-wrap: anywhere; }
+.mini {
+  border: 1.5px solid var(--line); background: var(--paper); border-radius: 9px;
+  font-size: 13px; font-weight: 700; padding: 5px 9px; margin-left: 6px; cursor: pointer; vertical-align: middle;
+}
+.mini:hover { border-color: var(--accent); }
+.paysteps { margin: 0 0 18px; padding-left: 22px; font-size: 16px; }
+.paysteps li { margin: 6px 0; }
+.payform label { display: block; font-weight: 800; font-size: 16.5px; margin-bottom: 6px; }
+.payform input { text-transform: uppercase; letter-spacing: 0.04em; }
+.pay .sheet-wrap { margin-top: 18px; }
+
+/* ---------- print: only the sheet goes on paper / PDF ---------- */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; display: block; min-height: 0; }
+  .top, .foot { display: none !important; }
+  .app { max-width: none; padding: 0; }
+  .screen > * { display: none !important; }
+  .screen > .sheet-wrap { display: block !important; margin: 0; }
+  .sheet { box-shadow: none; border-radius: 0; padding: 0; background: #fff; font-size: 11.5pt; max-width: none; }
+  .sheet h1 { font-size: 22pt; }
+  .sheet h2 { font-size: 10pt; break-after: avoid; }
+  .sheet section, .sheet .letter-top { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
