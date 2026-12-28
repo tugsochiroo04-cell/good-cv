@@ -7,9 +7,13 @@ application letter in about one minute.
 - Works on cheap Android phones (big text, big buttons, one question per step).
 - Mongolian and English on screen, and the AI writes in the language the visitor picks.
 - The preview is free. The visitor pays a small fee by bank transfer to download the PDF.
-- A small idea card on the home screen shows a new CV tip every few seconds and pauses
-  while the visitor types. After a CV or letter is made, it shows a fresh tip and a
-  **Make another** button.
+- A small idea card on the home screen shows one of 65 tips every few seconds and pauses
+  while the visitor types. Each tip has a small label (CV, Letter, Interview, Job search,
+  Confidence). After a CV or letter is made, it shows a fresh tip and a **Make another**
+  button. The home screen also has a **See all ideas** button that opens one clean page
+  with all 65 tips, in the current language, with a Back button.
+- Tips are in `app.js` inside `T.mn.tips` and `T.en.tips` (same order in both languages;
+  change `c` to move a tip to another group).
 
 ## Files
 
