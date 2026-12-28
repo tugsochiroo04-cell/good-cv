@@ -102,7 +102,16 @@
     h.push('<section class="screen result">');
     h.push('<h1 class="ready">' + esc(S.kind === "cv" ? t("cvReady") : t("letterReady")) + '</h1>');
     if (S.notice) h.push('<p class="notice" role="status">' + esc(S.notice) + '</p>');
-    h.push('<div class="sheet-wrap"><div id="sheet" class="sheet">' + sheetHTML() + '</div></div>');
+    if (S.kind === "cv") {
+      h.push('<div class="styles"><p class="styles-lbl">' + esc(t("styleLabel")) + '</p><div class="style-row" role="group" aria-label="' + esc(t("styleLabel")) + '">');
+      [["classic", "styleClassic"], ["modern", "styleModern"], ["simple", "styleSimple"]].forEach(function (s) {
+        var on = (S.style || "classic") === s[0];
+        h.push('<button type="button" class="stylebtn' + (on ? " on" : "") + '" data-style="' + s[0] + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="thumb thumb-' + s[0] + '" aria-hidden="true"><i></i><i></i><i></i></span><span>' + esc(t(s[1])) + '</span></button>');
+      });
+      h.push('</div></div>');
+    }
+    h.push('<div class="sheet-wrap"><div id="sheet" class="sheet style-' + styleCls() + '">' + sheetHTML() + '</div></div>');
+    if (S.kind === "cv") h.push(cvChecksHTML());
     if (unlocked) {
       h.push('<p class="ok" role="status">' + esc(t("unlockedMsg")) + '</p>');
       h.push('<p class="tiny">' + esc(t("printHint")) + '</p>');
@@ -121,10 +130,21 @@
       if (isPaid(S.ref)) window.print();
       else { S.payInput = ""; S.screen = "pay"; render(); }
     });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-style]"), function (b) {
+      b.addEventListener("click", function () {
+        S.style = b.getAttribute("data-style");
+        saveDraft();
+        render(false);
+      });
+    });
     document.getElementById("againBtn").addEventListener("click", makeAnother);
     document.getElementById("editBtn").addEventListener("click", function () {
       S.step = 0;
+      S.result = null;
+      S.notice = null;
       S.screen = "step";
+      saveDraft();
       render();
     });
+    saveDraft();
   }
