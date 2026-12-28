@@ -23,6 +23,7 @@
     h.push('<li>' + esc(t("payStep2", { code: S.ref })) + '</li>');
     h.push('<li>' + esc(t("payStep3")) + '</li>');
     h.push('</ol>');
+    h.push('<p class="tiny pay-help">' + esc(t("payHelp")) + '</p>');
 
     if (unlocked) {
       h.push('<p class="ok" role="status">' + esc(t("unlockedMsg")) + '</p>');
@@ -37,7 +38,7 @@
       h.push('</form>');
     }
 
-    h.push('<div class="sheet-wrap"><div id="sheet" class="sheet">' + sheetHTML() + '</div></div>');
+    h.push('<div class="sheet-wrap"><div id="sheet" class="sheet style-' + styleCls() + '">' + sheetHTML() + '</div></div>');
     h.push('<div class="nav"><button type="button" class="btn ghost" id="payBack">' + esc(t("back")) + '</button></div>');
     h.push('<p class="tiny">' + esc(t("manualNote")) + '</p>');
     h.push('</section>');
@@ -119,6 +120,9 @@
     else if (S.screen === "result") renderResult();
     else if (S.screen === "pay") renderPay();
     else if (S.screen === "ideas") renderIdeas();
+    else if (S.screen === "examples") renderExamples();
+    else if (S.screen === "interview") renderInterview();
+    else if (S.screen === "phrases") renderPhrases();
 
     if (scroll !== false) window.scrollTo(0, 0);
   }
