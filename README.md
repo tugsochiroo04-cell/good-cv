@@ -7,6 +7,9 @@ application letter in about one minute.
 - Works on cheap Android phones (big text, big buttons, one question per step).
 - Mongolian and English on screen, and the AI writes in the language the visitor picks.
 - The preview is free. The visitor pays a small fee by bank transfer to download the PDF.
+- A small idea card on the home screen shows a new CV tip every few seconds and pauses
+  while the visitor types. After a CV or letter is made, it shows a fresh tip and a
+  **Make another** button.
 
 ## Files
 

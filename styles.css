@@ -201,6 +201,16 @@ textarea.field { min-height: 180px; resize: vertical; line-height: 1.5; }
 .payform input { text-transform: uppercase; letter-spacing: 0.04em; }
 .pay .sheet-wrap { margin-top: 18px; }
 
+/* ---------- idea loop card ---------- */
+.idea {
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin: 20px 0 0;
+}
+.idea-lbl { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; color: var(--accent); }
+.idea-text { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; min-height: 2.8em; transition: opacity 0.32s ease; }
+.idea-text.fade { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .idea-text { transition: none; } }
+
 /* ---------- print: only the sheet goes on paper / PDF ---------- */
 @media print {
   @page { size: A4; margin: 14mm; }
