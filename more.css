@@ -1,70 +1,78 @@
-/* Good CV — styles for the newer helper screens, CV styles and CV check. */
+/* Good CV — styles for the newer helper screens and CV styles. Light, plain CSS. */
 
-/* home: tools grid */
-.styles-lbl { margin: 22px 0 6px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted, #6b6b63); }
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 0; }
-.tool { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 12px; border: 1px solid #d9d2c2; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-weight: 600; font-size: 0.95rem; text-align: left; cursor: pointer; }
-.tool:active { background: #f4eee0; }
-.tool-ico { font-size: 1.1rem; line-height: 1; }
-.resume-nav { margin-top: 12px; }
-.resume-nav .btn { width: 100%; }
-
-/* examples / interview / phrases */
-.learn-count { margin: 12px 0 8px; font-size: 0.9rem; font-weight: 700; color: #17694f; }
-.learn-intro { margin: 0 0 12px; color: #4a4a44; }
-.ex { margin: 0 0 18px; }
-.ex-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.ex-title { margin: 0; font-size: 1.05rem; }
-.ex-use { flex: none; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 10px; background: #17694f; color: #fff; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-.ex .sheet-wrap { margin: 0; }
-.ex .sheet { font-size: 0.86rem; }
-.qa { padding: 14px; border: 1px solid #e2dccd; border-radius: 12px; background: #fff; }
-.qa-q { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.35; }
-.qa-lbl { margin: 10px 0 2px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6b63; }
-.qa-a { margin: 0; line-height: 1.55; }
-.learn .nav { display: flex; gap: 10px; margin: 14px 0 6px; }
-.learn .nav .btn { flex: 1; min-height: 48px; }
-.learn .nav .btn[disabled] { opacity: 0.4; }
-.phrase { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px; margin: 0 0 10px; border: 1px solid #e2dccd; border-radius: 12px; background: #fff; }
-.phrase-main { margin: 0; font-weight: 700; line-height: 1.4; }
-.phrase-other { margin: 4px 0 0; font-size: 0.9rem; color: #5c5c55; }
-.phrase-copy { flex: none; min-height: 40px; padding: 8px 12px; border: 1px solid #17694f; border-radius: 10px; background: #fff; color: #17694f; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-
-/* CV style picker */
-.styles { margin: 0 0 12px; }
-.style-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.stylebtn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 2px solid #e2dccd; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-.stylebtn.on { border-color: #17694f; background: #eef6f1; color: #17694f; }
-.thumb { display: block; width: 46px; height: 58px; padding: 7px 6px; background: #fff; border: 1px solid #ddd6c6; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-.thumb i { display: block; height: 3px; margin-bottom: 4px; border-radius: 1px; background: #c9c2b2; }
-.thumb i:first-child { width: 70%; height: 5px; }
-.thumb-modern { border-top: 6px solid #17694f; }
-.thumb-modern i:first-child { background: #17694f; }
-.thumb-simple i { margin-bottom: 6px; background: #d6cfc0; }
-
-/* CV check */
-.check { margin: 14px 0; padding: 12px 14px; border: 1px solid #e2dccd; border-radius: 12px; background: #fff; }
-.check h2 { margin: 0 0 6px; font-size: 1rem; }
-.check ul { margin: 0; padding: 0; list-style: none; }
-.check li { padding: 5px 0; font-size: 0.93rem; line-height: 1.4; }
-.check li::before { content: "•"; display: inline-block; width: 1.2em; font-weight: 700; color: #b45309; }
-.check li.cok::before { content: "✓"; color: #17694f; }
-.check li.ctip { color: #6b4a12; }
-
-/* sheet style variants (screen and print) */
-.sheet.style-modern { border-top: 6px solid #17694f; }
-.sheet.style-modern h1 { color: #0f513c; }
-.sheet.style-modern h2 { border-bottom: 0; border-left: 4px solid #17694f; padding-left: 8px; color: #0f513c; }
-.sheet.style-modern .sheet-job { color: #17694f; }
-.sheet.style-simple { box-shadow: none; border: 0; padding-left: 0; padding-right: 0; background: transparent; }
-.sheet.style-simple h1 { font-weight: 600; }
-.sheet.style-simple h2 { border-bottom: 0; text-transform: none; letter-spacing: 0; color: #333; }
-.sheet.style-simple .sheet-job { font-weight: 400; }
-
-/* pay screen help line */
-.pay-help { margin: 8px 0 0; color: #5c5c55; }
-
-@media print {
-  .sheet.style-modern { border-top: 6px solid #17694f; }
-  .sheet.style-simple { border: 0; }
+/* home: tool buttons */
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0; }
+.tool {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+  padding: 12px; min-height: 84px; font-weight: 700; font-size: 15.5px; line-height: 1.25; cursor: pointer;
 }
+.tool:hover { border-color: var(--accent); }
+.tool:active { transform: scale(0.99); }
+.tool-ico { font-size: 24px; line-height: 1; }
+.resume-nav { margin-top: 14px; }
+@media (max-width: 330px) { .tools { grid-template-columns: 1fr; } }
+
+/* shared bits for the helper screens */
+.learn-intro { color: var(--muted); margin: 0 0 12px; font-size: 16px; }
+.learn-count { margin: 6px 0 8px; font-size: 14px; color: var(--muted); font-weight: 700; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* example CVs */
+.ex { margin: 16px 0 0; }
+.ex-title { font-size: 20px; margin: 0 0 8px; letter-spacing: -0.01em; }
+.ex-sheet { font-size: 13.5px; padding: 18px 16px; }
+.ex-sheet h1 { font-size: 21px; }
+.ex-sheet h2 { font-size: 11px; margin-bottom: 5px; }
+.ex-use { margin-top: 10px; }
+
+/* interview practice */
+.qa { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 8px 0 14px; }
+.qa-lbl { margin: 0 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 800; color: var(--accent); }
+.qa-q { margin: 0 0 14px; font-size: 21px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.qa-a { margin: 0; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* useful phrases */
+.phrases { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.phrase { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.phrase-main { margin: 0; font-size: 17.5px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.phrase-other { margin: 4px 0 8px; font-size: 14.5px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* CV style picker on the result screen */
+.styles { margin: 4px 0 12px; }
+.styles-lbl { margin: 0 0 6px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 800; color: var(--muted); }
+.style-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stylebtn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+  padding: 8px 6px; font-size: 13.5px; font-weight: 700; cursor: pointer; min-height: 96px;
+}
+.stylebtn.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.thumb { display: block; width: 42px; height: 54px; background: #fff; border: 1.5px solid var(--line); border-radius: 4px; padding: 6px 5px; }
+.thumb i { display: block; height: 3px; background: #c9c2b2; border-radius: 2px; margin-bottom: 4px; }
+.thumb-classic i:first-child { background: var(--accent-dark); height: 5px; width: 70%; margin: 0 auto 5px; }
+.thumb-modern { border-top: 5px solid var(--accent); }
+.thumb-modern i:first-child { background: var(--accent); height: 5px; width: 80%; }
+.thumb-simple { border-color: #cfcfcf; }
+.thumb-simple i { background: #9a9a9a; height: 2px; }
+
+/* CV check list */
+.check { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 14px 0 0; }
+.check h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em; margin: 0 0 8px; color: var(--accent-dark); }
+.check ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+.check li { display: flex; gap: 8px; align-items: flex-start; overflow-wrap: anywhere; }
+.cok { color: var(--accent-dark); font-weight: 600; }
+.cok::before { content: "✓"; color: var(--accent); font-weight: 800; }
+.ctip { color: var(--warn-ink); }
+.ctip::before { content: "•"; font-weight: 800; }
+
+.pay-help { margin: 10px 0 0; }
+
+/* the three CV styles (they also show on paper / PDF) */
+.sheet.style-modern { border-top: 6px solid var(--accent); padding-top: 22px; }
+.sheet.style-modern h1 { font-size: 31px; color: var(--accent-dark); }
+.sheet.style-modern h2 { border-bottom: 0; border-left: 4px solid var(--accent); padding: 1px 0 1px 8px; }
+.sheet.style-simple h1 { font-size: 23px; font-weight: 700; }
+.sheet.style-simple .sheet-job { color: #333; font-weight: 600; }
+.sheet.style-simple h2 { border-bottom: 0; color: #333; letter-spacing: 0.05em; margin-bottom: 4px; padding-bottom: 0; }
+.sheet.style-simple .sheet-contact, .sheet.style-simple .sheet-summary { color: #222; }
