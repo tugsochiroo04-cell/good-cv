@@ -12,8 +12,8 @@ application letter in about one minute.
   Confidence). After a CV or letter is made, it shows a fresh tip and a **Make another**
   button. The home screen also has a **See all ideas** button that opens one clean page
   with all 65 tips, in the current language, with a Back button.
-- Tips are in `app.js` inside `T.mn.tips` and `T.en.tips` (same order in both languages;
-  change `c` to move a tip to another group).
+- Tips are in `tips.js` inside `GOOD_CV_TIPS.mn.tips` and `GOOD_CV_TIPS.en.tips` (same
+  order in both languages; change `c` to move a tip to another group).
 
 ## Files
 
@@ -21,7 +21,9 @@ application letter in about one minute.
 | --- | --- |
 | `index.html` | The whole site (one page flow). |
 | `styles.css` | All styles, including the print / PDF layout. |
-| `app.js` | Questions, preview, pay lock, print. |
+| `app-1.js` to `app-4.js` | Parts of the app code: words, questions, steps, preview. Loaded in order. |
+| `app.js` | Last part of the app code: pay screen, print, start. |
+| `tips.js` | All 65 tips in Mongolian and English. Edit here to change a tip. |
 | `config.js` | **Your settings:** price, bank details, paid codes. |
 | `functions/api/generate.js` | The AI writer (Cloudflare Pages Function). Holds the model order. The key stays in host settings, never in this file. |
 | `admin.html` | Short owner page: how to confirm a payment and make the line to paste. |
