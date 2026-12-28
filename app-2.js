@@ -12,8 +12,36 @@
     ref: store.get("gc_ref", null),
     payInput: "",
     busy: false,
+    style: "classic",
+    draft: false,
+    ivIdx: 0,
     tipIdx: Math.floor(Math.random() * TIPS[store.get("gc_lang", "mn") === "en" ? "en" : "mn"].tips.length)
   };
+
+  var EXTRA = window.GOOD_CV_EXTRA || { mn: {}, en: {} };
+
+  /* ---------- saved answers: come back after closing the page ---------- */
+  function saveDraft() {
+    if (!S.kind) return;
+    try {
+      store.set("gc_draft", JSON.stringify({ kind: S.kind, step: S.step, data: S.data, style: S.style, result: S.result, notice: S.notice }));
+    } catch (e) {}
+  }
+  function clearDraft() {
+    store.set("gc_draft", "");
+    S.draft = false;
+  }
+  (function loadDraft() {
+    var d = null;
+    try { d = JSON.parse(store.get("gc_draft", "null")); } catch (e) { d = null; }
+    if (!d || !d.data || typeof d.data !== "object") return;
+    S.data = d.data;
+    S.kind = d.kind === "letter" ? "letter" : "cv";
+    S.step = Number(d.step) || 0;
+    S.style = d.style === "modern" || d.style === "simple" ? d.style : "classic";
+    if (d.result) { S.result = d.result; S.notice = d.notice || null; }
+    S.draft = true;
+  })();
 
   var app = document.getElementById("app");
 
@@ -24,7 +52,7 @@
     });
   }
   function t(key, vars) {
-    var s = T[S.lang][key] || key;
+    var s = T[S.lang][key] || EXTRA[S.lang][key] || key;
     if (vars) Object.keys(vars).forEach(function (k) { s = s.replace("{" + k + "}", vars[k]); });
     return s;
   }
@@ -124,6 +152,10 @@
     S.payInput = "";
     S.ref = null;
     store.set("gc_ref", "");
+    S.style = "classic";
+    S.result = null;
+    S.step = 0;
+    clearDraft();
     S.tipIdx = nextTipIdx();
     S.screen = "home";
     render();
@@ -144,7 +176,21 @@
     T[S.lang].points.forEach(function (p) { h.push('<li>' + esc(p) + '</li>'); });
     h.push('</ul>');
     h.push(ideaCardHTML(S.tipIdx));
-    h.push('<div class="nav ideas-nav"><button type="button" class="btn ghost" id="ideasBtn">' + esc(t("ideasBtn", { n: TIPS[S.lang].tips.length })) + '</button></div>');
+    h.push('<p class="styles-lbl">' + esc(t("toolsLabel")) + '</p>');
+    h.push('<div class="tools">');
+    var tools = [
+      ["ideasBtn", "ideas", "💡", t("toolIdeas")],
+      ["exBtn", "examples", "📋", t("toolEx")],
+      ["ivBtn", "interview", "🗣️", t("toolIv")],
+      ["phBtn", "phrases", "💬", t("toolPh")]
+    ];
+    tools.forEach(function (x) {
+      h.push('<button type="button" class="tool" id="' + x[0] + '" data-go="' + x[1] + '"><span class="tool-ico" aria-hidden="true">' + x[2] + '</span><span>' + esc(x[3]) + '</span></button>');
+    });
+    h.push('</div>');
+    if (S.draft) {
+      h.push('<div class="nav resume-nav"><button type="button" class="btn ghost" id="resumeBtn">' + esc(t("resumeBtn")) + '</button></div>');
+    }
     h.push('</section>');
     app.innerHTML = h.join("");
     startIdeaLoop();
@@ -153,12 +199,25 @@
       b.addEventListener("click", function () {
         S.kind = b.getAttribute("data-kind");
         S.step = 0;
+        S.data = {};
+        S.result = null;
+        S.notice = null;
+        S.style = "classic";
+        clearDraft();
         S.screen = "step";
         render();
       });
     });
-    document.getElementById("ideasBtn").addEventListener("click", function () {
-      S.screen = "ideas";
+    Array.prototype.forEach.call(app.querySelectorAll(".tool"), function (b) {
+      b.addEventListener("click", function () {
+        S.screen = b.getAttribute("data-go");
+        if (S.screen === "interview") S.ivIdx = 0;
+        render();
+      });
+    });
+    var rb = document.getElementById("resumeBtn");
+    if (rb) rb.addEventListener("click", function () {
+      S.screen = S.result ? "result" : "step";
       render();
     });
   }
