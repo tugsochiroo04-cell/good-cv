@@ -64,7 +64,23 @@
       foot: "Good CV · Нэвтрэх шаардлагагүй · Мөрдөхгүй",
       ownerLink: "Эзэн: төлбөр шалгах хуудас",
       greet: "Эрхэм ажил олгогч,",
-      sign: "Хүндэтгэсэн,"
+      sign: "Хүндэтгэсэн,",
+      tipLabel: "Зөвлөгөө",
+      makeAnother: "Дахин хийх",
+      tips: [
+        "Утасны дугаараа хамгийн дээр бич.",
+        "Хүсэж буй ажлаа эхний мөрөнд бич.",
+        "Сургуулиа, хийсэн ажлаа бич.",
+        "Урт өгүүлбэрийн оронд богино мөр бич.",
+        "Хэл, ур чадвараа нэм.",
+        "Зөвхөн үнэнийг бич.",
+        "Нэг хуудас хангалттай.",
+        "Мөр бүрийг үйл үгээр эхлүүл: тусалсан, зассан, зарсан.",
+        "Хэд гэдгийг бич: «өдөрт 20 хүнд үйлчилсэн».",
+        "Төгссөн курс, сургалтаа нэм.",
+        "Найзаараа уншуулж, алдаа шалгуул.",
+        "Имэйлээ энгийн байлга: нэр болон тоо."
+      ]
     },
     en: {
       tagline: "A CV or a letter. One minute. Free to look.",
@@ -114,7 +130,23 @@
       foot: "Good CV · No login · No tracking",
       ownerLink: "Owner: how to confirm a payment",
       greet: "Dear Hiring Manager,",
-      sign: "Sincerely,"
+      sign: "Sincerely,",
+      tipLabel: "Tip",
+      makeAnother: "Make another",
+      tips: [
+        "Put your phone number at the top.",
+        "Name the job you want on line one.",
+        "List your school and any work you did.",
+        "Use short lines, not long paragraphs.",
+        "Add your languages and skills.",
+        "Write only what is true.",
+        "One page is enough.",
+        "Start each line with a doing word: helped, fixed, sold.",
+        "Say how many: “helped 20 customers a day”.",
+        "Add a course or training you finished.",
+        "Ask a friend to read it and check the spelling.",
+        "Keep your email simple: your name and a number."
+      ]
     }
   };
 
@@ -169,7 +201,8 @@
     notice: null,
     ref: store.get("gc_ref", null),
     payInput: "",
-    busy: false
+    busy: false,
+    tipIdx: Math.floor(Math.random() * 12)
   };
 
   var app = document.getElementById("app");
@@ -215,6 +248,59 @@
     store.set("gc_unlocked", JSON.stringify(listArr));
   }
 
+  /* ---------- idea loop: one CV tip at a time, plain text swap ---------- */
+  var ideaTimer = null, ideaPaused = false;
+
+  function ideaCardHTML(idx) {
+    return '<aside class="idea" aria-label="' + esc(t("tipLabel")) + '">' +
+      '<p class="idea-lbl">' + esc(t("tipLabel")) + '</p>' +
+      '<p class="idea-text" id="ideaText">' + esc(T[S.lang].tips[idx]) + '</p>' +
+      '</aside>';
+  }
+  function nextTipIdx() {
+    var n = T[S.lang].tips.length;
+    var i = Math.floor(Math.random() * n);
+    if (i === S.tipIdx) i = (i + 1) % n;
+    return i;
+  }
+  function stopIdeaLoop() {
+    if (ideaTimer) { clearInterval(ideaTimer); ideaTimer = null; }
+  }
+  function startIdeaLoop() {
+    stopIdeaLoop();
+    ideaTimer = setInterval(function () {
+      if (ideaPaused || document.hidden || S.screen !== "home") return;
+      var el = document.getElementById("ideaText");
+      if (!el) return;
+      var next = nextTipIdx();
+      var txt = T[S.lang].tips[next];
+      var soft = !window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!soft) { el.textContent = txt; S.tipIdx = next; return; }
+      el.classList.add("fade");
+      setTimeout(function () {
+        var el2 = document.getElementById("ideaText");
+        if (!el2) return;
+        el2.textContent = txt;
+        S.tipIdx = next;
+        el2.classList.remove("fade");
+      }, 320);
+    }, 4500);
+  }
+  function makeAnother() {
+    stopIdeaLoop();
+    S.kind = null;
+    S.step = 0;
+    S.data = {};
+    S.result = null;
+    S.notice = null;
+    S.payInput = "";
+    S.ref = null;
+    store.set("gc_ref", "");
+    S.tipIdx = nextTipIdx();
+    S.screen = "home";
+    render();
+  }
+
   /* ---------- home ---------- */
   function renderHome() {
     var h = [];
@@ -229,8 +315,10 @@
     h.push('<ul class="points">');
     T[S.lang].points.forEach(function (p) { h.push('<li>' + esc(p) + '</li>'); });
     h.push('</ul>');
+    h.push(ideaCardHTML(S.tipIdx));
     h.push('</section>');
     app.innerHTML = h.join("");
+    startIdeaLoop();
 
     Array.prototype.forEach.call(app.querySelectorAll(".choice"), function (b) {
       b.addEventListener("click", function () {
@@ -477,6 +565,7 @@
   function renderResult() {
     var unlocked = isPaid(S.ref);
     S.unlockedNow = unlocked;
+    S.tipIdx = nextTipIdx();
     var h = [];
     h.push('<section class="screen result">');
     h.push('<h1 class="ready">' + esc(S.kind === "cv" ? t("cvReady") : t("letterReady")) + '</h1>');
@@ -488,8 +577,10 @@
     }
     h.push('<div class="actions">');
     h.push('<button type="button" class="btn primary big" id="dlBtn">' + esc(unlocked ? t("downloadFree") : t("download", { price: PRICE_TXT })) + '</button>');
+    h.push('<button type="button" class="btn ghost" id="againBtn">' + esc(t("makeAnother")) + '</button>');
     h.push('<button type="button" class="btn ghost" id="editBtn">' + esc(t("edit")) + '</button>');
     h.push('</div>');
+    h.push(ideaCardHTML(S.tipIdx));
     h.push('<p class="tiny">' + esc(t("manualNote")) + '</p>');
     h.push('</section>');
     app.innerHTML = h.join("");
@@ -498,6 +589,7 @@
       if (isPaid(S.ref)) window.print();
       else { S.payInput = ""; S.screen = "pay"; render(); }
     });
+    document.getElementById("againBtn").addEventListener("click", makeAnother);
     document.getElementById("editBtn").addEventListener("click", function () {
       S.step = 0;
       S.screen = "step";
@@ -554,7 +646,11 @@
     document.getElementById("payBack").addEventListener("click", function () { S.screen = "result"; render(); });
 
     var dl2 = document.getElementById("dlBtn2");
-    if (dl2) dl2.addEventListener("click", function () { window.print(); });
+    if (dl2) dl2.addEventListener("click", function () {
+      window.print();
+      S.screen = "result";
+      render();
+    });
 
     var form = document.getElementById("payForm");
     if (form) {
@@ -604,6 +700,7 @@
 
   /* ---------- paint ---------- */
   function render(scroll) {
+    stopIdeaLoop();
     document.documentElement.lang = S.lang;
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) {
       var on = b.getAttribute("data-lang") === S.lang;
@@ -631,6 +728,16 @@
       store.set("gc_lang", l);
       render(false);
     });
+  });
+
+  /* Pause the idea loop while the visitor types in a field. */
+  app.addEventListener("focusin", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") ideaPaused = true;
+  });
+  app.addEventListener("focusout", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") ideaPaused = false;
   });
 
   render();
