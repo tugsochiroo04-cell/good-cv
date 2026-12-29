@@ -25,6 +25,7 @@
   <main id="app" class="app"></main>
 
   <footer class="foot">
+    <p id="offLine" class="tiny offline" role="status" hidden></p>
     <p id="footLine"></p>
     <p><a href="admin.html" id="ownerLink"></a></p>
   </footer>
@@ -41,5 +42,10 @@
   <script src="app-4.js"></script>
   <script src="app-5.js"></script>
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  </script>
 </body>
 </html>
