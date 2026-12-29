@@ -36,6 +36,14 @@
     <p>Short guide: how to confirm a payment by hand. No login, no password.</p>
     <p class="mn">Товч заавар: мөнгө орсныг гараар хэрхэн баталгаажуулах вэ. Нэвтрэх нэр, нууц үг шаардлагагүй.</p>
 
+    <h2>Step 1 check: is the AI key set? / 1-р алхам: AI түлхүүр байна уу?</h2>
+    <div class="box">
+      <p>Tap the button. It tries the AI once and says in plain words if the key works.</p>
+      <p class="mn">Товчийг дар. AI-г нэг удаа дуудаад, түлхүүр ажиллаж байгаа эсэхийг энгийн үгээр хэлнэ.</p>
+      <div class="nav"><button type="button" class="btn primary" id="keyBtn">Check AI key / Түлхүүр шалгах</button></div>
+      <p class="out" id="keyOut" aria-live="polite" style="white-space:pre-line;"></p>
+    </div>
+
     <h2>1. Confirming a payment / Төлбөр баталгаажуулах</h2>
     <div class="box">
       <ol>
@@ -126,6 +134,36 @@
         }
       });
     })();
+
+    (function () {
+      var btn = document.getElementById("keyBtn");
+      var out = document.getElementById("keyOut");
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        out.textContent = "Checking… / Шалгаж байна…";
+        function say(en, mn) { out.textContent = en + "\n" + mn; }
+        fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: "cv", lang: "en", data: { name: "Key test", phone: "99001234", city: "Ulaanbaatar", job: "Shop helper", skills: "Talking to people" } })
+        }).then(function (res) {
+          return res.json().catch(function () { return null; });
+        }).then(function (body) {
+          if (body && body.ok && body.text) say("Key works. The AI answered.", "Түлхүүр ажиллаж байна. AI хариу өглөө.");
+          else if (body && body.error === "no_key") say("No key yet. Set GEMINI_API_KEY in Sites → Secrets.", "Түлхүүр алга. GEMINI_API_KEY-г Sites → Secrets дээр тохируул.");
+          else if (body && body.error === "rate_limited") say("Key works, but the free limit is full now.", "Түлхүүр ажиллаж байна, гэхдээ үнэгүй хязгаар дүүрсэн байна.");
+          else say("The key is set, but the AI did not answer. Try again.", "Түлхүүр байна, гэхдээ AI хариу өгсөнгүй. Дахин оролдоно уу.");
+        }).catch(function () {
+          say("No network. Try again.", "Нэт алга. Дахин оролдоно уу.");
+        }).then(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
   </script>
 </body>
 </html>
