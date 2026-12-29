@@ -141,6 +141,16 @@ Open <http://localhost:3000>. Everything works except the AI call (there is no f
 this simple server), so you will see the simple draft and its gentle notice. The AI works only
 after the Cloudflare deploy with the secret key.
 
+## Offline and owner key check
+
+- `sw.js` saves the site files in the phone browser. When the signal is weak or gone, the site
+  opens from that saved copy. A small line shows while offline, and it goes away by itself
+  when the signal returns.
+- Every AI failure shows one short line in the site language: slow network, free AI limit,
+  missing key, or offline.
+- `admin.html` has a **Check AI key** button. It tries the AI once and says **Key works** or
+  **No key yet** in plain words.
+
 ## Honest notes and limits
 
 - **The lock is simple, not real security.** `config.js` is public, so anyone who reads the
