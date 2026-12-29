@@ -68,6 +68,9 @@
 
 .pay-help { margin: 10px 0 0; }
 
+/* small line shown when the phone has no signal */
+.offline { margin: 0 0 8px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; overflow-wrap: anywhere; }
+
 /* the three CV styles (they also show on paper / PDF) */
 .sheet.style-modern { border-top: 6px solid var(--accent); padding-top: 22px; }
 .sheet.style-modern h1 { font-size: 31px; color: var(--accent-dark); }
