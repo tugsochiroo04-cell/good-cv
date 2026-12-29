@@ -102,6 +102,15 @@
     }
   }
 
+  /* ---------- offline line ---------- */
+  function updateOfflineLine() {
+    var el = document.getElementById("offLine");
+    if (!el) return;
+    var off = navigator.onLine === false;
+    el.hidden = !off;
+    el.textContent = off ? t("offlineLine") : "";
+  }
+
   /* ---------- paint ---------- */
   function render(scroll) {
     stopIdeaLoop();
@@ -113,6 +122,7 @@
     });
     document.getElementById("footLine").textContent = t("foot");
     document.getElementById("ownerLink").textContent = t("ownerLink");
+    updateOfflineLine();
 
     if (S.screen === "home") renderHome();
     else if (S.screen === "step") renderStep();
@@ -147,5 +157,8 @@
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") ideaPaused = false;
   });
+
+  window.addEventListener("online", updateOfflineLine);
+  window.addEventListener("offline", updateOfflineLine);
 
   render();
