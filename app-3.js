@@ -133,11 +133,19 @@
           if (parsed) { done(parsed, null); return; }
         }
         var err = body && body.error;
-        done(null, err === "rate_limited" ? t("limitMsg") : t("aiBusy"));
+        done(null, t(aiErrKey(err)));
       });
     }).catch(function () {
-      done(null, t("aiBusy"));
+      done(null, t(aiErrKey(null)));
     });
+  }
+
+  /* One short plain line for each AI failure. */
+  function aiErrKey(err) {
+    if (err === "rate_limited") return "limitMsg";
+    if (err === "no_key") return "noKeyMsg";
+    if (navigator.onLine === false) return "offlineMsg";
+    return "aiBusy";
   }
 
   function parseModel(text, kind) {
